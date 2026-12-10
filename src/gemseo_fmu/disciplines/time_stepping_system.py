@@ -291,9 +291,7 @@ class TimeSteppingSystem(Discipline):
         # Given a variable,
         # We suppose that its value type is the same at all time steps.
         self.io.update_output_data({
-            name: concatenate([
-                atleast_1d(data[name]) for data in data_history
-            ])
+            name: concatenate([atleast_1d(data[name]) for data in data_history])
             for name, initial_value in data_history[0].items()
             if not isinstance(initial_value, TimeSeries)
         })
