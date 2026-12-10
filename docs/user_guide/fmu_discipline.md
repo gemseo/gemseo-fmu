@@ -184,7 +184,7 @@ a discipline can take as input a signal $x(t)$
 known at time steps $t_1,t2,\ldots,t_N$:
 
 ``` py
-from gemseo.disciplines.time_series import TimeSeries
+from gemseo_fmu.disciplines.time_series import TimeSeries
 
 my_time_series = TimeSeries([t1, t2, ..., tN], [x1, x2, ..., xN])
 ```
@@ -202,7 +202,7 @@ you can use it
 either to set the default inputs:
 
 ``` py
-discipline.default_inputs["my_input"] = my_time_series
+discipline.default_input_data["my_input"] = my_time_series
 ```
 
 or to execute the discipline:

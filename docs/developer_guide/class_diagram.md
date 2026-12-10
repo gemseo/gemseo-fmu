@@ -33,7 +33,7 @@ classDiagram
     namespace FMUDisciplines {
     class BaseFMUDiscipline {
         +causalities_to_variable_names
-        +default_inputs
+        +default_input_data
         +model
         +model_description
         +name
@@ -66,7 +66,7 @@ classDiagram
     }
 
     class TimeSteppingSystem {
-        +default_inputs
+        +default_input_data
         +execute()
     }
 

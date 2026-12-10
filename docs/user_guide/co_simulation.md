@@ -38,7 +38,7 @@ only requires a list of disciplines, a final time and a time step:
 ```python
 from gemseo_fmu.disciplines.time_stepping_system import TimeSteppingSystem
 from gemseo_fmu.disciplines.dynamic_fmu_discipline import DynamicFMUDiscipline
-from gemseo.disciplines.analytic import AnalyticDiscipline
+from gemseo.discipline import AnalyticDiscipline
 
 disciplines = [
     "file_path.fmu",
