@@ -231,11 +231,11 @@ class TimeSteppingSystem(Discipline):
 
         if self.__do_step:
             # At initial time,
-            # the default input values are the ``default_inputs``.
+            # the default input values are the ``default_input_data``.
             # Afterward,
             # the default input values are the input values from the previous time,
-            # which can be found in the local data with get_input_data(),
-            # returning an empty dictionary at initial time.
+            # returned by get_input_data(),
+            # which returns an empty dictionary at initial time.
             original_input_data = input_data
             input_data = self.get_input_data() or self.default_input_data
             input_data.update(original_input_data)
@@ -260,8 +260,7 @@ class TimeSteppingSystem(Discipline):
                     initialize_only=False, use_arrays_only=True
                 )
 
-        input_data = dict(input_data)
-        input_data.update(self.__mda.io.get_merged_data())
+        input_data = {**input_data, **self.__mda.io.get_merged_data()}
         if self.__do_step:
             self.__simulate_one_time_step(input_data)
             mda_data = self.__mda.io.get_merged_data()
@@ -282,19 +281,19 @@ class TimeSteppingSystem(Discipline):
 
     def __simulate_to_final_time(self, input_data: Mapping[str, Any]) -> None:
         """Simulate the multidisciplinary system until final time."""
-        local_data_history = []
+        data_history = []
         while self.__time_manager.remaining > 0:
             self.__simulate_one_time_step(input_data)
             input_data = self.__mda.io.get_merged_data()
-            local_data_history.append(input_data)
+            data_history.append(input_data)
 
         # The different time steps are concatenated when the values are NumPy arrays.
         # Given a variable,
         # We suppose that its value type is the same at all time steps.
         self.io.update_output_data({
             name: concatenate([
-                atleast_1d(local_data[name]) for local_data in local_data_history
+                atleast_1d(data[name]) for data in data_history
             ])
-            for name, initial_value in local_data_history[0].items()
+            for name, initial_value in data_history[0].items()
             if not isinstance(initial_value, TimeSeries)
         })
