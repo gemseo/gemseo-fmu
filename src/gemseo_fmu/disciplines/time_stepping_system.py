@@ -41,7 +41,7 @@ if TYPE_CHECKING:
 
     from gemseo.core._base_monitored_process import BaseMonitoredProcess
     from gemseo.core._process_flow.execution_sequence.loop import LoopExecSequence
-    from gemseo.core.discipline.discipline import DisciplineData
+    from gemseo.core.discipline.discipline_data import DisciplineData
     from gemseo.util.typing import StrKeyMapping
 
     from gemseo_fmu.disciplines.fmu_discipline import FMUDiscipline
