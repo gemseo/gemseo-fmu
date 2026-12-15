@@ -707,8 +707,8 @@ wheels = [
 
 [[package]]
 name = "gemseo"
-version = "6.3.4.dev1262+g64eed1eb1"
-source = { git = "https://gitlab.com/gemseo/dev/gemseo.git?branch=develop#64eed1eb158964eb2f9f72fa55cb078c06338f78" }
+version = "7.0.0rc1.dev267+gd2766a159"
+source = { git = "https://gitlab.com/gemseo/dev/gemseo.git?branch=develop#d2766a159a7742da14878778cafd59d3a7d0bf1d" }
 dependencies = [
     { name = "docstring-inheritance" },
     { name = "fastjsonschema" },
