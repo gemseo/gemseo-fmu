@@ -52,7 +52,9 @@ def data(discipline) -> RealArray:
     return discipline.io.get_merged_data()
 
 
-@pytest.mark.parametrize("output_names", ["x1", ["x1", "x2"]])
+@pytest.mark.parametrize(
+    "output_names", ["x1", ["x1", "x2"]], ids=["one_output", "two_outputs"]
+)
 def test_plot(time, data, output_names, snapshot_matplotlib):
     """Verify that the discipline can plot the last execution."""
     plot_time_evolution(
@@ -90,7 +92,11 @@ def test_plot_time_window_as_float(time, data, time_window, snapshot_matplotlib)
     plot_time_evolution(time, {"x1": data["x1"]}, save=False, time_window=time_window)
 
 
-@pytest.mark.parametrize("time_window", [(3.0, 7.0), ("3 seconds", "7 seconds")])
+@pytest.mark.parametrize(
+    "time_window",
+    [(3.0, 7.0), ("3 seconds", "7 seconds")],
+    ids=["floats", "strings"],
+)
 def test_plot_time_window_as_float_tuple(time, data, time_window, snapshot_matplotlib):
     """Verify that the discipline can plot the last execution from time values."""
     plot_time_evolution(time, {"x1": data["x1"]}, save=False, time_window=time_window)
