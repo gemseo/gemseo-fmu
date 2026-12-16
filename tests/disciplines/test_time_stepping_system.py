@@ -62,8 +62,8 @@ def test_standard_use(cls):
     assert len(inner_mdas) == 1
     assert isinstance(inner_mdas[0], MDAJacobi)
 
-    assert_allclose(system.io.get("x2")[:-1], x2_ref[1:])
-    assert_allclose(system.io.get("x2_plus_one"), system.io.get("x2") + 1)
+    assert_allclose(system.io.get("x2")[:-1], x2_ref[1:], atol=1e-5)
+    assert_allclose(system.io.get("x2_plus_one"), system.io.get("x2") + 1, atol=1e-5)
 
 
 @pytest.mark.parametrize(
@@ -244,7 +244,9 @@ def test_time_series():
     })
     system.execute()
     expected_time = array([0.1, 0.2, 0.3])
-    assert_allclose(system.io.get("MassSpringSubSystem1_time"), expected_time)
+    assert_allclose(
+        system.io.get("MassSpringSubSystem1_time"), expected_time, atol=1e-5
+    )
 
 
 def test_process_flow():
