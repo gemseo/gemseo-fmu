@@ -38,7 +38,7 @@ def test_fmu3(do_step, time, output):
     discipline.io.input_grammar.defaults["increment"] = 2.0
     discipline.execute()
     assert_almost_equal(discipline.time, array(time))
-    assert_almost_equal(discipline.io.data["output"], array(output))
+    assert_almost_equal(discipline.io.get("output"), array(output))
 
 
 def test_data_types():
@@ -94,4 +94,4 @@ def test_array(do_step, output_vector):
         get_fmu_file_path("FMU3Model"), final_time=1.0, time_step=0.2, do_step=do_step
     )
     discipline.execute()
-    assert_equal(discipline.io.data["vector"], output_vector)
+    assert_equal(discipline.io.get("vector"), output_vector)

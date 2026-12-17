@@ -26,9 +26,9 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from pathlib import Path
 
-    from gemseo.post.dataset.lines import Lines
-    from gemseo.typing import NumberArray
-    from gemseo.typing import RealArray
+    from gemseo.post.dataset import Lines
+    from gemseo.util.typing import NumberArray
+    from gemseo.util.typing import RealArray
 
     from gemseo_fmu.utils.time_duration import TimeDurationType
 
@@ -103,7 +103,7 @@ class FMUDiscipline(BaseFMUDiscipline):
             self._time,
             {
                 k: v
-                for k, v in self.io.data.items()
+                for k, v in self.io.get_merged_data().items()
                 if k in output_names or k == abscissa_name
             },
             abscissa_name=abscissa_name,

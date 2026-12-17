@@ -95,22 +95,18 @@ reference.execute()
 # to that of the complete system.
 
 fig, (ax1, ax2) = plt.subplots(2, 1)
-time_1 = system.local_data["MassSpringSubSystem1_time"]
-time_2 = system.local_data["MassSpringSubSystem2_time"]
-ax1.plot(time_1, system.local_data["x1"], label="x1", color="red")
-ax1.plot(time_2, system.local_data["x2"], label="x2", color="blue")
-ax2.plot(time_1, system.local_data["v1"], label="v1", color="red")
-ax2.plot(time_2, system.local_data["v2"], label="v2", color="blue")
+time_1 = system.io.get("MassSpringSubSystem1_time")
+time_2 = system.io.get("MassSpringSubSystem2_time")
+ax1.plot(time_1, system.io.get("x1"), label="x1", color="red")
+ax1.plot(time_2, system.io.get("x2"), label="x2", color="blue")
+ax2.plot(time_1, system.io.get("v1"), label="v1", color="red")
+ax2.plot(time_2, system.io.get("v2"), label="v2", color="blue")
 
-time = reference.local_data["MassSpringSystem_time"]
-ax1.plot(time, reference.local_data["x1"], label="x1[ref]", linestyle="--", color="red")
-ax1.plot(
-    time, reference.local_data["x2"], label="x2[ref]", linestyle="--", color="blue"
-)
-ax2.plot(time, reference.local_data["v1"], label="v1[ref]", linestyle="--", color="red")
-ax2.plot(
-    time, reference.local_data["v2"], label="v2[ref]", linestyle="--", color="blue"
-)
+time = reference.io.get("MassSpringSystem_time")
+ax1.plot(time, reference.io.get("x1"), label="x1[ref]", linestyle="--", color="red")
+ax1.plot(time, reference.io.get("x2"), label="x2[ref]", linestyle="--", color="blue")
+ax2.plot(time, reference.io.get("v1"), label="v1[ref]", linestyle="--", color="red")
+ax2.plot(time, reference.io.get("v2"), label="v2[ref]", linestyle="--", color="blue")
 
 ax1.set_xlabel("Time (s)")
 ax1.set_ylabel("Position (m)")

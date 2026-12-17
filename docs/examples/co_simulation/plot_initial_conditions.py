@@ -81,7 +81,7 @@ system = TimeSteppingSystem(
 _ = system.execute()
 # %%
 # and note the time evolutions of the output variables after three time steps:
-{name: system.io.data[name] for name in ["x", "y"]}
+{name: system.io.get(name) for name in ["x", "y"]}
 
 # %%
 # ## The right way
@@ -99,7 +99,7 @@ _ = system.execute()
 # %%
 # and see that
 # the time evolutions of the output variables after three time steps have changed:
-{name: system.io.data[name] for name in ["x", "y"]}
+{name: system.io.get(name) for name in ["x", "y"]}
 
 # %%
 # ## The difference

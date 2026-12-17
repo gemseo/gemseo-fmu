@@ -61,7 +61,7 @@ discipline.execute()
 
 # %%
 # and store the results:
-default_1 = (discipline.time, discipline.local_data["y"])
+default_1 = (discipline.time, discipline.io.get("y"))
 
 # %%
 # Then,
@@ -71,7 +71,7 @@ discipline.execute()
 
 # %%
 # and store the results:
-default_2 = (discipline.time, discipline.local_data["y"])
+default_2 = (discipline.time, discipline.io.get("y"))
 
 # %%
 # Thirdly,
@@ -83,7 +83,7 @@ discipline.execute({"mass.m": 1.5, "spring.c": 1050.0})
 
 # %%
 # and store the results:
-custom_1 = (discipline.time, discipline.local_data["y"])
+custom_1 = (discipline.time, discipline.io.get("y"))
 
 # %%
 # Then,
@@ -94,7 +94,7 @@ discipline.execute({"mass.m": 1.5, "spring.c": 1050.0})
 
 # %%
 # and store the results:
-custom_2 = (discipline.time, discipline.local_data["y"])
+custom_2 = (discipline.time, discipline.io.get("y"))
 
 # %%
 # Lastly,

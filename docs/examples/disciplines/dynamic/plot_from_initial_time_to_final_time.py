@@ -55,7 +55,7 @@ discipline.execute()
 
 # %%
 # and store the time evolution of the position of the mass:
-default_y_evolution = discipline.local_data["y"]
+default_y_evolution = discipline.io.get("y")
 
 # %%
 # Then,
@@ -67,7 +67,7 @@ discipline.execute({"mass.m": 1.5, "spring.c": 1050.0})
 # Lastly,
 # we use a chart to compare the positions of the mass:
 plt.plot(discipline.time, default_y_evolution, label="Default")
-plt.plot(discipline.time, discipline.local_data["y"], label="Custom")
+plt.plot(discipline.time, discipline.io.get("y"), label="Custom")
 plt.xlabel("Time [s]")
 plt.ylabel("Amplitude [m]")
 plt.legend()
