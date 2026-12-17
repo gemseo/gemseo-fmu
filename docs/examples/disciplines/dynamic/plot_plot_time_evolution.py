@@ -52,8 +52,8 @@ discipline.execute()
 
 # %%
 # Then,
-# we can easily access the local data, *e.g* the output `"y"`:
-discipline.local_data["y"]
+# we can easily access the data, *e.g* the output `"y"`:
+discipline.io.get("y")
 
 # %%
 # But it is not very easy to read

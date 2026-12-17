@@ -14,7 +14,7 @@ is a popular free standard to exchange dynamic simulation models.
 This standard defines the notion of functional mock-up unit (FMU)
 through a ZIP file containg a mix of XML files, binaries and C code.
 GEMSEO-FMU proposes
-new types of [Discipline][gemseo.core.discipline.discipline.Discipline]
+new types of [Discipline][gemseo.discipline.Discipline]
 to simulate an FMU model:
 
 - the [StaticFMUDiscipline][gemseo_fmu.disciplines.static_fmu_discipline.StaticFMUDiscipline]
@@ -65,7 +65,7 @@ in the galleries of examples.
 
 ## Basics
 
-As any [Discipline][gemseo.core.discipline.discipline.Discipline],
+As any [Discipline][gemseo.discipline.Discipline],
 you mainly need to know
 how to instantiate an
 [FMUDiscipline][gemseo_fmu.disciplines.fmu_discipline.FMUDiscipline],
@@ -184,7 +184,7 @@ a discipline can take as input a signal $x(t)$
 known at time steps $t_1,t2,\ldots,t_N$:
 
 ``` py
-from gemseo.disciplines.time_series import TimeSeries
+from gemseo_fmu.disciplines.time_series import TimeSeries
 
 my_time_series = TimeSeries([t1, t2, ..., tN], [x1, x2, ..., xN])
 ```
@@ -202,7 +202,7 @@ you can use it
 either to set the default inputs:
 
 ``` py
-discipline.default_inputs["my_input"] = my_time_series
+discipline.default_input_data["my_input"] = my_time_series
 ```
 
 or to execute the discipline:
@@ -267,15 +267,15 @@ from gemseo_fmu.disciplines.fmu_discipline import FMUDiscipline
 
 discipline = FMUDiscipline("my_model.fmu")
 discipline.execute()
-default_trajectory = discipline.local_data["y"]
+default_trajectory = discipline.io.get("y")
 
 discipline.execute({"x": array([12.3])})
-first_custom_trajectory = discipline.local_data["y"]
+first_custom_trajectory = discipline.io.get("y")
 
 discipline.execute({"x": array([16.8])})
-second_custom_trajectory = discipline.local_data["y"]
+second_custom_trajectory = discipline.io.get("y")
 
-time = discipline.local_data["time"]
+time = discipline.io.get("time")
 
 plt.plot(time, default_trajectory, label="Default")
 plt.plot(time, first_custom_trajectory, label="Option 1")

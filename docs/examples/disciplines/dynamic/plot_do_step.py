@@ -58,7 +58,7 @@ for _ in range(10):
     discipline.execute()
     plt.scatter(
         discipline.time,
-        discipline.local_data["y"],
+        discipline.io.get("y"),
     )
 plt.xlabel("Time [s]")
 plt.ylabel("Amplitude [m]")

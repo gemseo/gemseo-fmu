@@ -19,7 +19,6 @@ from typing import TYPE_CHECKING
 from unittest import mock
 
 import pytest
-from gemseo.utils.testing.helpers import image_comparison
 
 from gemseo_fmu.disciplines.fmu_discipline import FMUDiscipline
 from gemseo_fmu.problems.fmu_files import get_fmu_file_path
@@ -28,7 +27,7 @@ from gemseo_fmu.utils.plotting import plot_time_evolution
 from gemseo_fmu.utils.time_duration import TimeDuration
 
 if TYPE_CHECKING:
-    from gemseo.typing import RealArray
+    from gemseo.util.typing import RealArray
 
 
 @pytest.fixture(scope="module")
@@ -50,59 +49,55 @@ def time(discipline) -> RealArray:
 @pytest.fixture(scope="module")
 def data(discipline) -> RealArray:
     """The time evolution of the variables of interest."""
-    return discipline.io.data
+    return discipline.io.get_merged_data()
 
 
 @pytest.mark.parametrize(
-    ("baseline_images", "output_names"),
-    [(["one_output"], "x1"), (["two_outputs"], ["x1", "x2"])],
+    "output_names", ["x1", ["x1", "x2"]], ids=["one_output", "two_outputs"]
 )
-@image_comparison(None)
-def test_plot(time, data, baseline_images, output_names):
+def test_plot(time, data, output_names, snapshot_matplotlib):
     """Verify that the discipline can plot the last execution."""
     plot_time_evolution(
         time, {k: v for k, v in data.items() if k in output_names}, save=False
     )
 
 
-@image_comparison(["time_unit"])
-def test_plot_time_unit(time, data):
+def test_plot_time_unit(time, data, snapshot_matplotlib):
     """Verify that the discipline can plot the last execution with a given time unit."""
     plot_time_evolution(
         time, {"x1": data["x1"]}, save=False, time_unit=TimeDuration.TimeUnit.MINUTES
     )
 
 
-@image_comparison(["abscissa_name"])
-def test_plot_abscissa_name(time, data):
+def test_plot_abscissa_name(time, data, snapshot_matplotlib):
     """Verify that the discipline can plot the last execution wrt a variable."""
     plot_time_evolution(
         time, {"x1": data["x1"], "x2": data["x2"]}, save=False, abscissa_name="x2"
     )
 
 
-@image_comparison(["time_window_as_integer"])
-def test_plot_time_window_as_integer(time, data):
+def test_plot_time_window_as_integer(time, data, snapshot_matplotlib):
     """Verify that the discipline can plot the last execution from a time index."""
     plot_time_evolution(time, {"x1": data["x1"]}, save=False, time_window=500)
 
 
-@image_comparison(["time_window_as_integer_tuple"])
-def test_plot_time_window_as_integer_tuple(time, data):
+def test_plot_time_window_as_integer_tuple(time, data, snapshot_matplotlib):
     """Verify that the discipline can plot the last execution from time indices."""
     plot_time_evolution(time, {"x1": data["x1"]}, save=False, time_window=(500, 700))
 
 
 @pytest.mark.parametrize("time_window", [3.0, "3 seconds"])
-@image_comparison(["time_window_as_float"])
-def test_plot_time_window_as_float(time, data, time_window):
+def test_plot_time_window_as_float(time, data, time_window, snapshot_matplotlib):
     """Verify that the discipline can plot the last execution from a time value."""
     plot_time_evolution(time, {"x1": data["x1"]}, save=False, time_window=time_window)
 
 
-@pytest.mark.parametrize("time_window", [(3.0, 7.0), ("3 seconds", "7 seconds")])
-@image_comparison(["time_window_as_float_tuple"])
-def test_plot_time_window_as_float_tuple(time, data, time_window):
+@pytest.mark.parametrize(
+    "time_window",
+    [(3.0, 7.0), ("3 seconds", "7 seconds")],
+    ids=["floats", "strings"],
+)
+def test_plot_time_window_as_float_tuple(time, data, time_window, snapshot_matplotlib):
     """Verify that the discipline can plot the last execution from time values."""
     plot_time_evolution(time, {"x1": data["x1"]}, save=False, time_window=time_window)
 

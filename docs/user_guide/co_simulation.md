@@ -12,7 +12,7 @@
 A
 [TimeSteppingSystem][gemseo_fmu.disciplines.time_stepping_system.TimeSteppingSystem]
 is a
-[Discipline][gemseo.core.discipline.discipline.Discipline]
+[Discipline][gemseo.discipline.Discipline]
 defined by a system of static and time-stepping disciplines:
 
 - a static discipline computes an output $y$ at time $t_k$
@@ -38,7 +38,7 @@ only requires a list of disciplines, a final time and a time step:
 ```python
 from gemseo_fmu.disciplines.time_stepping_system import TimeSteppingSystem
 from gemseo_fmu.disciplines.dynamic_fmu_discipline import DynamicFMUDiscipline
-from gemseo.disciplines.analytic import AnalyticDiscipline
+from gemseo.discipline import AnalyticDiscipline
 
 disciplines = [
     "file_path.fmu",
@@ -67,7 +67,7 @@ Set `do_step` to `True` if you want to simulate with only one time step.
 
 By default,
 the time-stepping disciplines use the time step passed at instantiation.
-Set `apply_time_step_to_disciplines` to `False`  if you want to use their specific time steps.
+Set `apply_time_step_to_disciplines` to `False` if you want to use their specific time steps.
 
 ## Master algorithms
 
@@ -87,11 +87,11 @@ in order to identify the strong and weak coupling variables:
     [in this example](https://gemseo.readthedocs.io/en/stable/examples/disciplines/variables/plot_variable_renaming.html).
     In the specific case of FMU disciplines,
     the instantiation argument `variable_names` can be set to a
-    [VariableRenamer.translators][gemseo.utils.variable_renaming.VariableRenamer.translators].
+    [VariableRenamer.translators][gemseo.util.discipline.VariableRenamer.translators].
 
 Then,
 it executes the disciplines sequentially according to the coupling graph orientation
-and solves the cycles, *i.e.* groups of strongly coupled disciplines, with an MDA algorithm.
+and solves the cycles, _i.e._ groups of strongly coupled disciplines, with an MDA algorithm.
 
 !!! warning
 
@@ -108,19 +108,19 @@ and solves the cycles, *i.e.* groups of strongly coupled disciplines, with an MD
     This can be used to obtain multidisciplinary feasible initial conditions,
     in the case where the disciplines have inconsistent initial conditions.
 
-By default (`algo_name="MDAJacobi"`),
+By default (`mda_name="MDAJacobi"`),
 this algorithm is the Jacobi method,
 which enables parallel execution.
 One can also use the Gauss-Seidel method,
 which is a serial approach;
 initialize the
 [TimeSteppingSystem][gemseo_fmu.disciplines.time_stepping_system.TimeSteppingSystem]
-class with `algo_name="MDAGaussSeidel"` to use it.
+class with `mda_name="MDAGaussSeidel"` to use it.
 
 !!! tip
 
     Use the dictionary `mda_options` to customize the MDA algorithm
-    and subclass [BaseMDA][gemseo.mda.base_mda.BaseMDA] to create a new master algorithm.
+    and subclass [BaseMDA][gemseo.mda.core.base.BaseMDA] to create a new master algorithm.
 
 In the following,
 we explain the mechanics of the Jacobi and Gauss-Seidel algorithms.

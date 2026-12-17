@@ -49,7 +49,7 @@ discipline.execute()
 
 # %%
 # We can plot the time-evolution of the position of the mass:
-plt.plot(discipline.time, discipline.local_data["y"])
+plt.plot(discipline.time, discipline.io.get("y"))
 plt.xlabel("Time [s]")
 plt.ylabel("Amplitude [m]")
 plt.show()
